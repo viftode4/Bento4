@@ -372,7 +372,9 @@ AP4_LinearReader::AdvanceFragment()
                     result = m_FragmentStream->ReadUI32(type);
                     if (AP4_FAILED(result)) return AP4_SUCCESS; // can't read more
                     if (size == 0) {
-                        m_NextFragmentPosition = 0;
+                        // a size of 0 means the atom extends to the end of the stream:
+                        // there is no next fragment (restarting at 0 loops forever)
+                        return AP4_ERROR_EOS;
                     } else if (size == 1) {
                         AP4_UI64 size_64 = 0;
                         result = m_FragmentStream->ReadUI64(size_64);
