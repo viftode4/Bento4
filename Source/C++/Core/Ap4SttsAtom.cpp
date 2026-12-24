@@ -85,6 +85,10 @@ AP4_SttsAtom::AP4_SttsAtom(AP4_UI32        size,
             stream.ReadUI32(sample_duration) == AP4_SUCCESS) {
             m_Entries.Append(AP4_SttsTableEntry(sample_count,
                                                 sample_duration));
+        } else {
+            // the stream ended early: stop instead of spinning through
+            // a bogus entry count of up to 4 billion
+            break;
         }
     }
 }
